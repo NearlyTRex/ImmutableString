@@ -53,10 +53,11 @@ class basic_immutable_string
     typedef Traits traits_type;
     typedef Alloc  allocator_type;
     typedef Char  value_type;
-    typedef typename Alloc::const_reference        const_reference;
-    typedef typename Alloc::const_pointer          const_pointer;
-    typedef typename Alloc::difference_type        difference_type;
-    typedef typename Alloc::size_type              size_type;
+    // From basic_string, as const_iterator is: C++20 removed these from std::allocator.
+    typedef typename std::basic_string<Char, Traits, Alloc>::const_reference        const_reference;
+    typedef typename std::basic_string<Char, Traits, Alloc>::const_pointer          const_pointer;
+    typedef typename std::basic_string<Char, Traits, Alloc>::difference_type        difference_type;
+    typedef typename std::basic_string<Char, Traits, Alloc>::size_type              size_type;
     typedef typename std::basic_string<Char, Traits, Alloc>::const_iterator         const_iterator;
     typedef typename std::basic_string<Char, Traits, Alloc>::const_reverse_iterator const_reverse_iterator;
 
